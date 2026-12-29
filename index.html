@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderneta do MEI | Saiba pra onde vai o dinheiro do seu CNPJ</title>
+<meta name="description" content="Lance entrada e saída em 2 cliques, acompanhe o limite do MEI e tire suas dúvidas com conteúdo feito por contador. R$ 19,90 por mês, sem fidelidade.">
+<meta name="theme-color" content="#0C447C">
+<meta property="og:title" content="Caderneta do MEI">
+<meta property="og:description" content="Saiba pra onde vai o dinheiro do seu CNPJ. R$ 19,90 por mês, sem fidelidade.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!--
+  ================================================================
+  ANTES DE PUBLICAR
+  1) Trocar todos os href="#checkout" pela URL real do checkout
+     (estao marcados com a classe .cta)
+  2) O video so carrega em http/https. Abrir o arquivo direto do
+     disco (file://) faz o YouTube recusar o embed com erro 153.
+     Para testar local:  python -m http.server 8777
+  3) Nao ha secao de depoimento: nao existe depoimento real.
+     As telas do app NAO sao imagens: sao HTML/CSS, para ficarem
+     nitidas em qualquer densidade de tela. Se o app mudar de
+     visual, essas telas precisam ser atualizadas aqui tambem.
+  4) Pixel do Meta / GTM entram antes do </head>
+  5) Completar os dados legais do rodape
+  ================================================================
+-->
+
+<style>
+:root{
+  --marca:#0C447C; --marca-esc:#093867; --ativo:#185FA5;
+  --menta:#B5D4F4; --menta-cl:#E6F1FB;
+  --papel:#F7F6F2; --borda:#E4E2DA;
+  --txt:#1A1A18; --txt2:#5F5E5A; --txt3:#8B8A84;
+  --tinta:#0F2C47;
+  --entrou:#16735A; --saiu:#B0522C;
+  --amb-bg:#FAEEDA; --amb-tx:#854F0B;
+  --ok-bg:#E1F5EE; --ok-tx:#0F6E56;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,Arial,sans-serif;color:var(--txt);background:#fff;line-height:1.5;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.papel{background:var(--papel)}
+h2{font-size:clamp(26px,6.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.7px;color:var(--tinta)}
+h3{font-size:18.5px;line-height:1.25;font-weight:700;color:var(--tinta)}
+.lead{color:var(--txt2);font-size:16.5px;margin-top:10px;max-width:580px}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--ativo);margin-bottom:9px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:17px 28px;font:700 17px/1 'Inter',sans-serif;cursor:pointer;transition:.18s;width:100%;text-align:center}
+.btn-p{background:var(--entrou);color:#fff;box-shadow:0 10px 24px rgba(22,115,90,.3)}
+.btn-p:hover{background:#125e49;transform:translateY(-2px)}
+.sob{display:block;margin-top:10px;font-size:13.5px;color:var(--txt3);text-align:center}
+.hero .sob{color:#AFC9E4}
+
+/* --- telas do app, recriadas em codigo (nitidas em qualquer densidade) --- */
+.tela{background:var(--papel);border:1px solid var(--borda);border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(10,40,70,.12)}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:16px;font-size:16px;line-height:1.5}
+.cartao + .cartao{margin-top:10px}
+.cartao .titulo{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--txt)}
+.cartao .explica{margin:0 0 13px;font-size:13.5px;color:var(--txt3)}
+.fluxo{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.rosca{position:relative;width:104px;height:104px;flex:none}
+.rosca svg{width:104px;height:104px;display:block}
+.rosca .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.rosca .centro span{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.rosca .centro small{font-size:11px;color:var(--txt3)}
+.nums{flex:1;min-width:0}
+.nl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--txt2);padding:7px 0;white-space:nowrap}
+.nl b{font-weight:600;color:var(--txt);white-space:nowrap}
+.nl.tot{border-top:1px solid var(--borda);margin-top:4px;padding-top:11px;color:var(--txt);font-weight:600}
+.pt{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:1px}
+.trilho{height:12px;background:var(--papel);border:1px solid var(--borda);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.trilho i{display:block;height:100%;background:#C08A1E;border-radius:999px}
+.leg{display:flex;justify-content:space-between;font-size:13px;color:var(--txt2)}
+.avisinho{background:var(--amb-bg);color:var(--amb-tx);border-radius:12px;padding:12px;font-size:14px;line-height:1.45;margin-top:12px}
+.avisinho b{font-weight:700}
+.linkap{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--borda);margin-top:12px;padding-top:12px;font-size:14px;color:var(--ativo)}
+.linkap::after{content:"\203A";font-size:20px;line-height:1;opacity:.6}
+.segm{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:12px 0}
+.segm i{display:block}
+.catlinha{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:11px 0;border-bottom:1px solid var(--borda)}
+.catlinha:last-of-type{border-bottom:0}
+.catlinha .dir{display:flex;align-items:center;gap:10px}
+.catlinha .pc{font-size:12px;color:var(--txt3)}
+.catlinha .vl{font-weight:700}
+/* formulario de lancamento */
+.duplo{display:flex;gap:8px;margin:12px 0}
+.duplo b{flex:1;text-align:center;padding:14px 4px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--borda);background:var(--papel);color:var(--txt2)}
+.duplo b.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.rot{font-size:13px;color:var(--txt2);margin:12px 0 5px}
+.campo{background:var(--papel);border:1px solid var(--borda);border-radius:12px;padding:13px 14px;font-size:16px;color:var(--txt3)}
+.campo.preenchido{color:var(--txt);font-weight:600}
+.salvar{background:var(--marca);color:#fff;border-radius:12px;padding:15px;text-align:center;font-size:16px;font-weight:700;margin-top:16px}
+/* lista de modulos */
+.mod{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--borda)}
+.mod:last-child{border-bottom:0}
+.mod > span{display:block}
+.mod .nm{display:block;font-size:15.5px;color:var(--txt)}
+.mod .qt{display:block;font-size:13px;color:var(--txt3);margin-top:2px}
+.mod::after{content:"\203A";font-size:19px;color:var(--txt3);flex:none}
+.busca{background:var(--papel);border:1px solid var(--borda);border-radius:12px;padding:13px 14px;font-size:15px;color:var(--txt3);margin-bottom:6px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(170deg,var(--marca) 0%,var(--marca-esc) 60%,#06264a 100%);color:#fff;position:relative;overflow:hidden;padding:40px 0 52px}
+.hero::before{content:"";position:absolute;right:-110px;top:-110px;width:280px;height:280px;border-radius:50%;background:rgba(181,212,244,.1)}
+.hero .wrap{position:relative;z-index:2}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(181,212,244,.14);border:1px solid rgba(181,212,244,.45);color:var(--menta);font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;margin-bottom:18px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--menta);display:block;flex:none}
+h1{font-size:clamp(32px,8.6vw,54px);line-height:1.04;font-weight:900;letter-spacing:-1.3px}
+h1 em{font-style:normal;color:var(--menta)}
+.hero .sub{font-size:clamp(16px,4.2vw,19px);color:#C6DCF2;margin:16px 0 24px;max-width:470px}
+.selos{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.selos span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:13px;color:#C6DCF2}
+.selos span::before{content:"✓";color:var(--menta);font-weight:800;margin-right:6px}
+
+/* ---------- player ---------- */
+.player{position:relative;width:100%;max-width:272px;margin:0 auto 24px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0b0b0b;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+#yt{position:absolute;top:-16%;left:-16%;width:132%;height:132%;border:0}
+#capa{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;padding:0}
+#capa.pausado{background:#0b0b0b}
+#capa i{display:block;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);position:relative}
+#capa i::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+#capa.tocando i{display:none}
+#dica{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11.5px;font-weight:600;color:#fff;text-shadow:0 1px 4px #000;z-index:3;pointer-events:none}
+#dica.off{display:none}
+#som{position:absolute;right:8px;bottom:8px;z-index:5;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:34px;text-align:center;cursor:pointer;padding:0;display:none}
+#som.on{display:block}
+
+/* ---------- faixa ---------- */
+.faixa{background:var(--tinta);color:#fff}
+.faixa .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.1);padding:0}
+.faixa .it{background:var(--tinta);padding:18px 12px;text-align:center}
+.faixa b{display:block;font-size:19px;color:var(--menta);font-weight:800}
+.faixa span{font-size:13px;color:#9FBBD6;display:block;margin-top:2px}
+
+/* ---------- antes x depois ---------- */
+.vs{display:grid;gap:14px;margin-top:28px}
+.col{border-radius:18px;padding:22px}
+.col.hoje{background:#fff;border:1px solid var(--borda)}
+.col.dep{background:var(--tinta);color:#fff}
+.col .top{font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px}
+.col.hoje .top{color:var(--saiu)}
+.col.dep .top{color:var(--menta)}
+.col ul{list-style:none;display:grid;gap:11px}
+.col li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.col li::before{flex:none;width:21px;height:21px;border-radius:50%;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.col.hoje li::before{content:"✕";background:#FCEBEB;color:#A32D2D}
+.col.dep li::before{content:"✓";background:rgba(181,212,244,.2);color:var(--menta)}
+.col.dep li{color:#D7E6F5}
+
+/* ---------- passos ---------- */
+.passos{display:grid;gap:34px;margin-top:34px;counter-reset:p}
+.passo{display:grid;gap:18px}
+.passo .cab{display:flex;gap:14px;align-items:flex-start}
+.passo .cab::before{counter-increment:p;content:counter(p);flex:none;width:42px;height:42px;border-radius:50%;background:var(--ativo);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.passo p{color:var(--txt2);font-size:15.5px;margin-top:3px}
+.passo .tela{max-width:400px;margin:0 auto;width:100%}
+
+/* ---------- aprender ---------- */
+.guia{background:var(--tinta);color:#fff}
+.guia h2{color:#fff}
+.guia .lead{color:#AFC9E4}
+.guia .grid{display:grid;gap:26px;margin-top:30px;align-items:center}
+.guia .tela{max-width:400px;margin:0 auto;width:100%}
+.temas{display:flex;flex-wrap:wrap;gap:8px}
+.tema{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 15px;font-size:14px;color:#D7E6F5}
+
+/* ---------- autor ---------- */
+.autor{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:24px;margin-top:26px;display:grid;gap:14px}
+.autor .sel{width:54px;height:54px;border-radius:50%;background:var(--menta-cl);display:grid;place-items:center;font-size:25px}
+.autor p{color:var(--txt2);font-size:15.5px;margin-top:6px}
+
+/* ---------- oferta ---------- */
+.oferta{background:linear-gradient(170deg,var(--marca) 0%,#06264a 100%);color:#fff}
+.oferta h2{color:#fff}
+.caixa{background:#fff;color:var(--txt);border-radius:22px;padding:28px 24px;margin-top:28px;box-shadow:0 26px 60px rgba(0,0,0,.3)}
+.preco{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--borda)}
+.preco .nome{font-size:14.5px;color:var(--txt3);font-weight:600}
+.preco .val{font-size:clamp(38px,11vw,54px);font-weight:900;color:var(--entrou);line-height:1.05;letter-spacing:-2px;margin-top:4px}
+.preco .mes{font-size:16.5px;color:var(--txt2);font-weight:600}
+.preco .obs{font-size:13.5px;color:var(--txt3);margin-top:8px}
+.inclui{list-style:none;margin:20px 0 22px;display:grid;gap:10px}
+.inclui li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px}
+.inclui li::before{content:"✓";flex:none;width:21px;height:21px;border-radius:50%;background:var(--ok-bg);color:var(--ok-tx);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.aviso{background:var(--amb-bg);color:var(--amb-tx);border-radius:12px;padding:13px 15px;font-size:14px;margin-top:16px}
+
+/* ---------- faq ---------- */
+details{background:#fff;border:1px solid var(--borda);border-radius:14px;margin-bottom:9px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:17px 46px 17px 19px;font-weight:700;font-size:16px;color:var(--tinta);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:19px;top:50%;transform:translateY(-50%);font-size:23px;font-weight:400;color:var(--ativo);line-height:1}
+details[open] summary::after{content:"−"}
+details .resp{padding:0 19px 18px;color:var(--txt2);font-size:15px}
+
+/* ---------- rodape ---------- */
+footer{background:var(--tinta);color:#9FBBD6;padding:36px 0 28px;font-size:14px}
+footer b{color:#fff;font-size:16px;display:block;margin-bottom:6px}
+.legal{margin-top:16px;font-size:12.5px;color:#6E8CA8;line-height:1.6}
+
+/* ---------- barra fixa ---------- */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--borda);padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+.barra .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.barra .pr{flex:none;line-height:1.15}
+.barra .pr b{display:block;font-size:19px;color:var(--entrou);font-weight:800}
+.barra .pr span{font-size:12.5px;color:var(--txt3)}
+.barra .btn{padding:14px 20px;font-size:16px;border-radius:12px;box-shadow:none}
+
+/* ---------- desktop ---------- */
+@media(min-width:860px){
+  section{padding:80px 0}
+  .hero{padding:60px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .player{margin:0;max-width:300px;justify-self:center}
+  .hero .txt{order:-1}
+  .btn{width:auto}
+  .sob{text-align:left}
+  .faixa .wrap{grid-template-columns:repeat(4,1fr)}
+  .vs{grid-template-columns:1fr 1fr;gap:20px}
+  .passos{grid-template-columns:repeat(3,1fr);gap:30px}
+  .passo{align-content:start}
+  .guia .grid{grid-template-columns:.8fr 1.2fr;gap:40px}
+  .guia .tela{margin:0}
+  .autor{grid-template-columns:auto 1fr;align-items:start;gap:20px;padding:30px}
+  .caixa{max-width:560px;margin-left:auto;margin-right:auto;padding:36px}
+  .faqs{max-width:760px;margin:28px auto 0}
+  .barra .btn{margin-left:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 01 HERO ========== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="tag"><i></i> Feito para quem tem MEI</span>
+      <h1>Seu dinheiro foi<br><em>e você nem viu.</em></h1>
+      <p class="sub">Entra dinheiro o mês inteiro e no fim não sobra. Não é porque vendeu pouco — é porque ninguém anota o que sai.</p>
+      <a href="#checkout" class="btn btn-p cta">QUERO ORGANIZAR MEU MEI</a>
+      <span class="sob">R$ 19,90 por mês · sem fidelidade</span>
+      <div class="selos">
+        <span>No celular</span>
+        <span>Sem instalar</span>
+        <span>Cancela quando quiser</span>
+      </div>
+    </div>
+
+    <div class="player">
+      <div id="yt"></div>
+      <button id="capa" type="button" aria-label="Ouvir do início"><i></i></button>
+      <button id="som" type="button" aria-label="Ligar ou desligar o som">&#128266;</button>
+      <span id="dica">toque para ouvir</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== FAIXA ========== -->
+<div class="faixa">
+  <div class="wrap">
+    <div class="it"><b>2 cliques</b><span>por lançamento</span></div>
+    <div class="it"><b>85</b><span>respostas de contador</span></div>
+    <div class="it"><b>+20 anos</b><span>de contabilidade</span></div>
+    <div class="it"><b>R$ 19,90</b><span>por mês</span></div>
+  </div>
+</div>
+
+<!-- ========== 02 ANTES x DEPOIS ========== -->
+<section class="papel">
+  <div class="wrap">
+    <p class="eyebrow">Não é culpa sua</p>
+    <h2>Ninguém anota na correria.</h2>
+    <p class="lead">Você não precisa de disciplina de contador. Precisa que registrar leve menos tempo do que esquecer.</p>
+
+    <div class="vs">
+      <div class="col hoje">
+        <div class="top">Como é hoje</div>
+        <ul>
+          <li>Tudo cai na mesma conta</li>
+          <li>As saídas pequenas somem</li>
+          <li>A planilha dura duas semanas</li>
+          <li>No fim do mês, não sobrou</li>
+        </ul>
+      </div>
+      <div class="col dep">
+        <div class="top">Com a Caderneta</div>
+        <ul>
+          <li>Entrou ou saiu, em 2 toques</li>
+          <li>Cada gasto entra na categoria</li>
+          <li>O app soma e monta o gráfico</li>
+          <li>Você vê para onde o dinheiro foi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 TRES PASSOS ========== -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Três passos, e só.</h2>
+
+    <div class="passos">
+
+      <div class="passo">
+        <div class="cab">
+          <div>
+            <h3>Você lança</h3>
+            <p>Entrou ou saiu, o valor, e pronto. Dá para fazer no caixa ou dentro do carro.</p>
+          </div>
+        </div>
+        <div class="tela">
+          <div class="cartao">
+            <p class="titulo">O que você quer lançar?</p>
+            <div class="duplo"><b class="on">Entrou dinheiro</b><b>Saiu dinheiro</b></div>
+            <p class="rot">Valor</p>
+            <div class="campo preenchido">350</div>
+            <p class="rot">Descrição</p>
+            <div class="campo">Serviço de manutenção</div>
+            <div class="salvar">Salvar lançamento</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="cab">
+          <div>
+            <h3>O app organiza</h3>
+            <p>Soma o mês, separa entrada de saída e mostra quanto sobrou de verdade.</p>
+          </div>
+        </div>
+        <div class="tela">
+          <div class="cartao">
+            <p class="titulo">Fluxo de caixa · Dezembro</p>
+            <p class="explica">36% do que entrou ficou com você</p>
+            <div class="fluxo">
+              <div class="rosca">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#E4E2DA" stroke-width="15"></circle>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#B0522C" stroke-width="15"
+                          stroke-dasharray="314.2 999" transform="rotate(-90 60 60)"></circle>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#16735A" stroke-width="15"
+                          stroke-dasharray="113.1 999" transform="rotate(-90 60 60)"></circle>
+                </svg>
+                <div class="centro"><span>R$ 1.715</span><small>sobrou</small></div>
+              </div>
+              <div class="nums">
+                <div class="nl"><span><i class="pt" style="background:#16735A"></i>Entrou</span><b>R$ 4.740</b></div>
+                <div class="nl"><span><i class="pt" style="background:#B0522C"></i>Saiu</span><b>R$ 3.025</b></div>
+                <div class="nl tot"><span>Sobrou</span><b>R$ 1.715</b></div>
+              </div>
+            </div>
+            <div class="linkap">Ver os lançamentos deste mês</div>
+            <div class="linkap">Quanto posso tirar pra mim?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="cab">
+          <div>
+            <h3>Você enxerga</h3>
+            <p>Para onde o dinheiro foi e quanto falta para o limite anual do MEI.</p>
+          </div>
+        </div>
+        <div class="tela">
+          <div class="cartao">
+            <p class="titulo">Limite do MEI</p>
+            <p class="explica">R$ 50.050 de R$ 81.000</p>
+            <div class="trilho"><i style="width:62%"></i></div>
+            <div class="leg"><span>R$ 0</span><span>62% usado</span><span>R$ 81.000</span></div>
+            <div class="avisinho">Nesse ritmo você fecha o ano em <b>R$ 50.050</b>, dentro do limite.</div>
+          </div>
+          <div class="cartao">
+            <p class="titulo">Pra onde vai seu dinheiro</p>
+            <p class="explica">R$ 3.025 em dezembro</p>
+            <div class="segm">
+              <i style="width:38%;background:#3F6FA8"></i>
+              <i style="width:27%;background:#1E8A6B"></i>
+              <i style="width:19%;background:#C9A227"></i>
+              <i style="width:16%;background:#A6517A"></i>
+            </div>
+            <div class="catlinha"><span><i class="pt" style="background:#3F6FA8"></i>Material</span><span class="dir"><span class="pc">38%</span><span class="vl">R$ 1.150</span></span></div>
+            <div class="catlinha"><span><i class="pt" style="background:#1E8A6B"></i>Aluguel</span><span class="dir"><span class="pc">27%</span><span class="vl">R$ 815</span></span></div>
+            <div class="catlinha"><span><i class="pt" style="background:#C9A227"></i>Combustível</span><span class="dir"><span class="pc">19%</span><span class="vl">R$ 575</span></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 04 APRENDER ========== -->
+<section class="guia">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--menta)">Não é só anotar</p>
+    <h2>85 respostas em 13 módulos</h2>
+    <p class="lead">Aquelas dúvidas que você já pesquisou e só achou texto de lei. Respondidas direto, dentro do mesmo app.</p>
+
+    <div class="grid">
+      <div class="tela">
+        <div class="cartao">
+          <p class="titulo">Aprender</p>
+          <p class="explica">85 respostas em 13 módulos</p>
+          <div class="busca">Buscar uma dúvida</div>
+          <div class="mod"><span><span class="nm">1. Antes de abrir o MEI</span><span class="qt">6 respostas</span></span></div>
+          <div class="mod"><span><span class="nm">2. Meu MEI foi aberto. E agora?</span><span class="qt">5 respostas</span></span></div>
+          <div class="mod"><span><span class="nm">3. Entendendo os documentos do MEI</span><span class="qt">6 respostas</span></span></div>
+          <div class="mod"><span><span class="nm">4. DAS explicado do zero</span><span class="qt">4 respostas</span></span></div>
+          <div class="mod"><span><span class="nm">5. Faturamento sem confusão</span><span class="qt">8 respostas</span></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="temas">
+          <span class="tema">Antes de abrir o MEI</span>
+          <span class="tema">Documentos</span>
+          <span class="tema">DAS do zero</span>
+          <span class="tema">Faturamento</span>
+          <span class="tema">Nota fiscal</span>
+          <span class="tema">Rotina mensal</span>
+          <span class="tema">Declaração anual</span>
+          <span class="tema">Atrasos</span>
+          <span class="tema">Golpes</span>
+          <span class="tema">Sozinho ou com contador</span>
+        </div>
+        <p class="lead" style="margin-top:20px">Ficou uma dúvida que o app não responde? Tem um canal direto com a contabilidade dentro do app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 05 AUTORIDADE ========== -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Quem fez</p>
+    <h2>Escrito por quem atende MEI todo dia</h2>
+
+    <div class="autor">
+      <div class="sel">🎓</div>
+      <div>
+        <h3>Desenvolvido por contador com mais de 20 anos de experiência</h3>
+        <p>DAS, limite de faturamento, nota fiscal e declaração anual passaram por revisão contábil antes de entrar no app. Por isso ele não só anota: avisa quando você está chegando perto do limite e o que fazer se algo atrasou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06 OFERTA ========== -->
+<section class="oferta">
+  <div class="wrap center">
+    <p class="eyebrow" style="color:var(--menta)">A assinatura</p>
+    <h2>Menos que uma pizza por mês</h2>
+
+    <div class="caixa">
+      <div class="preco">
+        <div class="nome">Caderneta do MEI</div>
+        <div class="val">R$ 19,90</div>
+        <div class="mes">por mês</div>
+        <div class="obs">Cobrança mensal · cancela quando quiser</div>
+      </div>
+
+      <ul class="inclui">
+        <li>Entrada e saída em 2 cliques</li>
+        <li>Fluxo de caixa e gráfico das saídas</li>
+        <li>Limite anual do MEI acompanhado</li>
+        <li>Comparativo dos últimos 6 meses</li>
+        <li>85 respostas em 13 módulos</li>
+        <li>Lembretes de DAS e fechamento</li>
+        <li>Canal direto com a contabilidade</li>
+        <li>No celular, sem instalar nada</li>
+      </ul>
+
+      <a href="#checkout" class="btn btn-p cta">QUERO ACESSO AGORA</a>
+      <span class="sob">Sem fidelidade · cancele quando quiser</span>
+
+      <div class="aviso"><b>Transparência:</b> é assinatura mensal. Enquanto estiver ativa, a cobrança se repete todo mês no mesmo valor. Você cancela sozinho, sem multa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 FAQ ========== -->
+<section class="papel">
+  <div class="wrap">
+    <p class="eyebrow">Dúvidas</p>
+    <h2>O que perguntam antes</h2>
+
+    <div class="faqs">
+      <details open>
+        <summary>Já tentei planilha e larguei. Por que aqui é diferente?</summary>
+        <div class="resp">O esforço é outro. Aqui você toca em "entrou" ou "saiu", digita o valor e fecha. É curto o bastante para caber na correria.</div>
+      </details>
+      <details>
+        <summary>Preciso instalar alguma coisa?</summary>
+        <div class="resp">Não. Funciona no navegador do celular e você pode deixar o atalho na tela inicial, como um aplicativo. Não ocupa espaço.</div>
+      </details>
+      <details>
+        <summary>Isso substitui meu contador?</summary>
+        <div class="resp">Não, e a gente não promete isso. Tem até um módulo sobre quando você resolve sozinho e quando é hora de buscar orientação.</div>
+      </details>
+      <details>
+        <summary>Sou péssimo com números. Vou conseguir?</summary>
+        <div class="resp">Você não calcula nada. Só informa o que entrou e o que saiu — as contas e os gráficos são do app.</div>
+      </details>
+      <details>
+        <summary>Como cancelo?</summary>
+        <div class="resp">Pelo painel da assinatura, sem fidelidade e sem multa. A cobrança do mês seguinte simplesmente não acontece.</div>
+      </details>
+    </div>
+
+    <div class="center" style="margin-top:30px">
+      <a href="#checkout" class="btn btn-p cta">COMEÇAR POR R$ 19,90</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 08 RODAPE ========== -->
+<footer>
+  <div class="wrap">
+    <b>Caderneta do MEI</b>
+    <p>Controle de entrada e saída e conteúdo sobre MEI, desenvolvido com contador especializado.</p>
+    <p class="legal">
+      Material informativo; não substitui orientação contábil individualizada. Valores de DAS, limites de faturamento e prazos seguem a legislação vigente e podem ser alterados pelos órgãos competentes.<br><br>
+      <!-- COMPLETAR: razão social, CNPJ, e-mail de contato, Termos de Uso e Política de Privacidade -->
+      © <span id="ano"></span> Caderneta do MEI. Todos os direitos reservados.
+    </p>
+  </div>
+</footer>
+
+<!-- ========== BARRA FIXA ========== -->
+<div class="barra">
+  <div class="in">
+    <div class="pr">
+      <b>R$ 19,90</b>
+      <span>por mês · sem fidelidade</span>
+    </div>
+    <a href="#checkout" class="btn btn-p cta">QUERO ACESSO</a>
+  </div>
+</div>
+
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+/* ---------- player do vídeo ----------
+   autoplay mudo, clique volta ao início com som,
+   botão de volume e repetição sem playlist           */
+(function(){
+  var ID = 'm1qq0x7ylng';
+  var p, jaClicou = 0;
+  var capa = document.getElementById('capa'),
+      dica = document.getElementById('dica'),
+      som  = document.getElementById('som');
+
+  function icone(mudo){ som.innerHTML = mudo ? '&#128263;' : '&#128266;'; }
+
+  function criar(){
+    p = new YT.Player('yt', {
+      videoId: ID,
+      playerVars: {
+        autoplay:1, mute:1, controls:0, rel:0, modestbranding:1,
+        playsinline:1, iv_load_policy:3, disablekb:1, fs:0
+      },
+      events: {
+        onReady: function(e){ e.target.mute(); e.target.playVideo(); },
+        onStateChange: function(e){
+          /* 0 = terminou: volta ao início sem usar playlist,
+             que traria as setas de anterior/próximo do YouTube */
+          if (e.data === 0) { p.seekTo(0, true); p.playVideo(); }
+        }
+      }
+    });
+  }
+
+  if (window.YT && window.YT.Player) {
+    criar();
+  } else {
+    var t = document.createElement('script');
+    t.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(t);
+    var antes = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ if(antes) antes(); criar(); };
+  }
+
+  capa.addEventListener('click', function(){
+    if (!p) return;
+    if (!jaClicou) {
+      jaClicou = 1;
+      p.seekTo(0, true);
+      p.playVideo();
+      /* o unMute só pega depois do play começar */
+      setTimeout(function(){ p.unMute(); p.setVolume(100); icone(0); }, 300);
+      capa.className = 'tocando';
+      dica.className = 'off';
+      som.className  = 'on';
+    } else if (p.getPlayerState() === 1) {
+      p.pauseVideo();
+      /* fundo opaco para o botão nativo do YouTube não vazar */
+      capa.className = 'pausado';
+    } else {
+      p.playVideo();
+      capa.className = 'tocando';
+    }
+  });
+
+  som.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    if (!p) return;
+    var mudo = p.isMuted();
+    if (mudo) { p.unMute(); p.setVolume(100); } else { p.mute(); }
+    icone(!mudo);
+  });
+})();
+</script>
+
+</body>
+</html>
